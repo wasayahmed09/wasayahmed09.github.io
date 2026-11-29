@@ -1060,6 +1060,13 @@ nav {
   transform: translateX(3px);
 }
 
+.article-list .article-note {
+  margin: 6px 0 0 23px;
+  color: var(--text-secondary);
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
 /* --- Responsive --- */
 @media (max-width: 640px) {
   .reels-grid {
