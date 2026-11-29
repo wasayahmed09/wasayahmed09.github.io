@@ -1060,21 +1060,21 @@ nav {
   transform: translateX(3px);
 }
 
+/* entry titles match .video-entry h3 */
 .article-list li a {
-  font-family: var(--font-sans);
-  font-weight: 600;
+  font-family: var(--font-brand);
+  font-weight: 500;
   font-size: 16px;
-  letter-spacing: normal;
-  font-synthesis: none;
+  letter-spacing: -0.025em;
 }
 
 .subpage-content .article-list .article-note {
-  margin: 6px 0 0 23px;
+  margin: 4px 0 0 23px;
   color: var(--text-secondary);
   font-family: var(--font-sans);
   font-weight: 400;
-  font-size: 14.5px;
-  line-height: 1.55;
+  font-size: 13.5px;
+  line-height: 1.65;
 }
 
 /* --- Responsive --- */
