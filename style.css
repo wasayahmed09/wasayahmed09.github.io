@@ -1060,9 +1060,13 @@ nav {
   transform: translateX(3px);
 }
 
-.article-list .article-note {
+.article-list li a { font-weight: 600; }
+
+.subpage-content .article-list .article-note {
   margin: 6px 0 0 23px;
   color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-weight: 400;
   font-size: 14.5px;
   line-height: 1.55;
 }
