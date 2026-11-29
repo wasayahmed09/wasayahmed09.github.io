@@ -1060,7 +1060,12 @@ nav {
   transform: translateX(3px);
 }
 
-.article-list li a { font-weight: 600; }
+.article-list li a {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: normal;
+}
 
 .subpage-content .article-list .article-note {
   margin: 6px 0 0 23px;
