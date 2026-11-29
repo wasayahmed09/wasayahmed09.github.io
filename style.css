@@ -1065,6 +1065,7 @@ nav {
   font-weight: 600;
   font-size: 16px;
   letter-spacing: normal;
+  font-synthesis: none;
 }
 
 .subpage-content .article-list .article-note {
