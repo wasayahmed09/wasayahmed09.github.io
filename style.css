@@ -747,6 +747,15 @@ nav {
   font-size: 14.5px;
 }
 
+.essay-body a {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1px;
+}
+
+.essay-body a:hover {
+  border-bottom-color: var(--text);
+}
+
 /* --- Agency chart (line art SVG) --- */
 .agency-chart {
   margin: 44px 0;
