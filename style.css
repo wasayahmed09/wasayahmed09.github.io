@@ -1200,6 +1200,7 @@ nav {
 .photo-row figure:has(img[width="900"][height="1200"]) { --ar: 0.75; }
 .photo-row figure:has(img[width="1200"][height="900"]) { --ar: calc(4 / 3); }
 .photo-row figure:has(img[width="1200"][height="675"]) { --ar: calc(16 / 9); }
+.photo-row figure:has(img[width="800"][height="1200"]) { --ar: calc(2 / 3); }
 .photo-row figure:only-child {
   flex: 0 0 calc((100% - 14px) / 2);
 }
