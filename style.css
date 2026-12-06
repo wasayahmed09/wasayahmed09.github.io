@@ -1205,6 +1205,15 @@ nav {
   flex: 0 0 calc((100% - 14px) / 2);
 }
 .photo-grid img, .travel-video video { display: block; width: 100%; height: auto; border-radius: 6px; background: var(--bg-subtle); }
+/* Even 2x2 cells for mixed-aspect rows (Joshua Tree). */
+.photo-grid-2x2 .photo-row figure {
+  flex: 1 0 0;
+}
+.photo-grid-2x2 img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+}
 .photo-grid figcaption, .travel-video figcaption { font-size: 12px; color: var(--text-tertiary); margin-top: 5px; line-height: 1.5; }
 @media (min-width: 521px) {
   .photo-grid figcaption { min-height: calc(2 * 1.5em); }
