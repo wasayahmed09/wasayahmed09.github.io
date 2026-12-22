@@ -323,7 +323,9 @@
     }
     async function next() {
       if (busy) return; busy = true;
-      const p = $('.fact-text', card); card.classList.add('loading'); p.textContent = 'consulting the archives';
+      const LOADERS = ['shaking the trivia jar', 'digging up nonsense', 'bribing a librarian', 'poking a brain cell', 'checking weird corners', 'fishing for oddities'];
+      const p = $('.fact-text', card); card.classList.add('loading');
+      p.innerHTML = '<span class="fact-loader" aria-hidden="true"><i></i><i></i><i></i></span><span class="mono fact-wait">' + LOADERS[Math.floor(Math.random() * LOADERS.length)] + '</span>';
       const f = await grab();
       n++; $('.fact-n', card).textContent = 'absurd fact no. ' + n;
       card.classList.remove('loading'); p.textContent = f.txt;
