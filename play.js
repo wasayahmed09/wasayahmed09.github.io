@@ -60,7 +60,7 @@
     };
   })();
 
-  /* ---------- Header tools, lights and an apple ---------- */
+  /* ---------- Header tools, lights and a nerd ---------- */
   const sysDark = matchMedia('(prefers-color-scheme: dark)');
   const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : sysDark.matches;
   const themeSubs = [];
@@ -75,15 +75,16 @@
 
   const SUN = '<svg viewBox="0 0 11 11" aria-hidden="true" class="ico-sun"><rect x="4" y="3" width="3" height="5"/><rect x="3" y="4" width="5" height="3"/><rect x="5" y="0" width="1" height="2"/><rect x="5" y="9" width="1" height="2"/><rect x="0" y="5" width="2" height="1"/><rect x="9" y="5" width="2" height="1"/><rect x="1" y="1" width="2" height="2"/><rect x="8" y="1" width="2" height="2"/><rect x="1" y="8" width="2" height="2"/><rect x="8" y="8" width="2" height="2"/></svg>';
   const MOON = '<svg viewBox="0 0 11 11" aria-hidden="true" class="ico-moon"><rect x="4" y="1" width="3" height="1"/><rect x="3" y="2" width="2" height="1"/><rect x="2" y="3" width="2" height="5"/><rect x="3" y="8" width="2" height="1"/><rect x="4" y="9" width="4" height="1"/><rect x="7" y="8" width="2" height="1"/><rect x="8" y="7" width="1" height="1"/><rect x="3" y="3" width="1" height="5"/></svg>';
-  const APPLE = '<svg viewBox="0 0 11 12" aria-hidden="true" shape-rendering="crispEdges"><rect class="ap-stem" x="5" y="0" width="1" height="3"/><rect class="ap-leaf" x="6" y="1" width="3" height="1"/><rect class="ap-leaf" x="6" y="2" width="2" height="1"/><rect class="ap-red" x="2" y="3" width="3" height="1"/><rect class="ap-red" x="6" y="3" width="3" height="1"/><rect class="ap-red" x="1" y="4" width="9" height="5"/><rect class="ap-red" x="2" y="9" width="7" height="1"/><rect class="ap-red" x="3" y="10" width="2" height="1"/><rect class="ap-red" x="6" y="10" width="2" height="1"/><rect class="ap-shine" x="3" y="5" width="1" height="2"/></svg>';
+  const NERD = '<svg viewBox="0 0 13 7" aria-hidden="true" shape-rendering="crispEdges"><rect class="nd-f" x="0" y="1" width="13" height="1"/><rect class="nd-f" x="1" y="1" width="1" height="5"/><rect class="nd-f" x="5" y="1" width="1" height="5"/><rect class="nd-f" x="7" y="1" width="1" height="5"/><rect class="nd-f" x="11" y="1" width="1" height="5"/><rect class="nd-f" x="1" y="5" width="5" height="1"/><rect class="nd-f" x="7" y="5" width="5" height="1"/><rect class="nd-g" x="2" y="2" width="3" height="3"/><rect class="nd-g" x="8" y="2" width="3" height="3"/><rect class="nd-s" x="2" y="2" width="1" height="1"/><rect class="nd-s" x="8" y="2" width="1" height="1"/><rect class="nd-f" x="6" y="0" width="1" height="1"/></svg>';
 
   const tools = el('div', 'header-tools');
-  const appleBtn = el('button', 'tool-btn apple-btn', APPLE);
-  appleBtn.type = 'button'; appleBtn.setAttribute('aria-label', 'Turn on gravity'); appleBtn.title = 'Gravity';
+  const nerdBtn = el('button', 'tool-btn nerd-btn', NERD);
+  nerdBtn.type = 'button'; nerdBtn.setAttribute('aria-label', 'Tell me an absurd fact'); nerdBtn.title = 'Absurd fact';
+  nerdBtn.setAttribute('aria-haspopup', 'dialog'); nerdBtn.setAttribute('aria-expanded', 'false');
   const themeBtn = el('button', 'tool-btn theme-toggle', SUN + MOON);
   themeBtn.type = 'button'; themeBtn.setAttribute('aria-label', 'Toggle dark mode'); themeBtn.title = 'Lights';
   themeBtn.addEventListener('click', () => setTheme(isDark() ? 'light' : 'dark'));
-  tools.append(appleBtn, themeBtn);
+  tools.append(nerdBtn, themeBtn);
   const navLinks = $('.nav-links'), subHeader = $('.subpage-header'), plainNav = $('.site-header nav');
   if (navLinks) navLinks.after(tools); else if (subHeader) subHeader.appendChild(tools); else if (plainNav) plainNav.appendChild(tools);
 
@@ -282,111 +283,67 @@
     doc.addEventListener('click', () => loc.classList.remove('open'));
   }
 
-  /* ---------- Gravity. The apple was a hint. ---------- */
-  (function gravity() {
-    const SEL = '.nav-name, .nav-links a, .location-widget, .last-updated, .hero-greeting, .hero h1, .hero-bio p, .places h2, .place-tag, .passport-hint, .passport-page, .passport-meta, .work h2, .learnings h2, .content-section h2, .people h2, .section-desc, .h-timeline-entry, .person-preview-link, .preview-more, .see-more-link, .footer-cta p, .email-link, .footer-links a, .subpage-back, .subpage-content h1, .person-entry, .trip-card, .trip-how, .content-entry, .essay-body p, .essay-body h2, .essay-body li, .photo-row figure, .travel-video, .cs-head, .reel-card, .video-entry, .theme-toggle, .apple-btn';
-    const pill = el('button', 'g-reset', 'put everything back');
-    pill.type = 'button';
-    doc.body.appendChild(pill);
-    let on = false, bodies = [], raf = 0, last = 0, drag = null;
 
-    function start() {
-      if (on) return; on = true;
-      $$('.reveal-section').forEach(s => s.classList.add('revealed'));
-      const vh = innerHeight, vw = innerWidth;
-      let els = $$(SEL).filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.bottom > -vh * 0.3 && r.top < vh && r.width < vw * 0.98; });
-      els = els.filter(e => !els.some(o => o !== e && o.contains(e))).slice(0, 80);
-      els.forEach(e => { if (getComputedStyle(e).display === 'inline') { e.dataset.gInline = '1'; e.style.display = 'inline-block'; } });
-      bodies = els.map(e => {
-        const r = e.getBoundingClientRect();
-        const x = r.left + scrollX, y = r.top + scrollY;
-        e.classList.add('g-body');
-        return { el: e, x0: x, y0: y, x, y, w: r.width, h: r.height, vx: rand(-2.5, 2.5), vy: rand(-4, -0.5), a: 0, va: rand(-1.5, 1.5), rest: rand(-6, 6), wait: e === appleBtn ? 0 : 10 + Math.random() * 26 };
-      });
-      root.classList.add('gravity-on');
-      pill.classList.add('show');
-      appleBtn.setAttribute('aria-label', 'Gravity is on');
-      Sound.jump();
-      last = performance.now(); raf = requestAnimationFrame(step);
-    }
-    function collide(a, b) {
-      if (a.wait > 0 || b.wait > 0) return;
-      const ox = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x); if (ox <= 0) return;
-      const oy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y); if (oy <= 0) return;
-      const ma = a === drag ? 1e9 : a.w * a.h + (a.ground ? 4e4 : 0), mb = b === drag ? 1e9 : b.w * b.h + (b.ground ? 4e4 : 0), M = ma + mb;
-      if (oy < ox) {
-        const up = a.y < b.y ? a : b, dn = up === a ? b : a, mu = up === a ? ma : mb, md = up === a ? mb : ma;
-        up.y -= oy * md / M; dn.y += oy * mu / M;
-        if (up.vy > dn.vy) { const v = (up.vy * mu + dn.vy * md) / M; if (up !== drag) up.vy = Math.max(-12, Math.min(12, v)); if (dn !== drag) dn.vy = Math.max(-12, Math.min(12, v)); }
-        up.vx += (dn.vx - up.vx) * 0.25;
-        if (dn.ground || dn === drag) up.ground = up.ground || dn.ground;
-      } else {
-        const l = a.x < b.x ? a : b, r = l === a ? b : a, ml = l === a ? ma : mb, mr = l === a ? mb : ma;
-        l.x -= ox * mr / M; r.x += ox * ml / M;
-        if (l.vx > r.vx) { const v = (l.vx * ml + r.vx * mr) / M; if (l !== drag) l.vx = Math.max(-14, Math.min(14, v - 0.3)); if (r !== drag) r.vx = Math.max(-14, Math.min(14, v + 0.3)); r.va += 0.6; l.va -= 0.6; }
+  /* ---------- Absurd facts, fetched only when asked ---------- */
+  (function facts() {
+    const API = 'https://uselessfacts.jsph.pl/api/v2/facts/random?language=en';
+    const BAD = /\b(sex|sexual|porn|nud|naked|penis|vagin|breast|orgasm|condom|drug|cocaine|heroin|suicide|kill|murder|rape|nazi|hitler|death|dead|die[ds]?|corpse|blood|abortion|terror|gun|weapon|slave|racis|urin|feces|vomit)/i;
+    const FALLBACK = ['Wombat poop is cube shaped.', 'A group of flamingos is called a flamboyance.', 'Octopuses have three hearts.',
+      'Bananas are berries, but strawberries are not.', 'The national animal of Scotland is the unicorn.', 'A day on Venus is longer than its year.',
+      'The Eiffel Tower grows about 15 cm taller on hot summer days.', 'There are more possible games of chess than atoms in the observable universe.',
+      'The dot over a lowercase i is called a tittle.', 'Sea otters hold hands while they sleep so they do not drift apart.'];
+    const seen = new Set(); let n = 0, card = null, busy = false;
+    const build = () => {
+      card = el('div', 'fact-card', '<div class="fact-top"><span class="mono fact-n"></span><button type="button" class="fact-x" aria-label="Close">\u00D7</button></div>' +
+        '<p class="fact-text" aria-live="polite"></p><div class="fact-foot"><span class="fact-src mono"></span><button type="button" class="fact-more">another \u21BB</button></div>');
+      card.setAttribute('role', 'dialog'); card.setAttribute('aria-label', 'Absurd fact');
+      doc.body.appendChild(card);
+      $('.fact-x', card).addEventListener('click', close);
+      $('.fact-more', card).addEventListener('click', next);
+    };
+    const place = () => {
+      const r = nerdBtn.getBoundingClientRect(), w = Math.min(340, innerWidth - 24);
+      card.style.width = w + 'px';
+      card.style.left = Math.max(12, Math.min(innerWidth - w - 12, r.right - w)) + 'px';
+      card.style.top = (r.bottom + 10) + 'px';
+    };
+    async function grab() {
+      for (let t = 0; t < 4; t++) {
+        const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 4000);
+        try {
+          const res = await fetch(API, { signal: ctl.signal, cache: 'no-store' }); clearTimeout(to);
+          if (!res.ok) throw 0;
+          const j = await res.json(), txt = String(j.text || '').replace(/\s+/g, ' ').replace(/\x60/g, "'").trim();
+          if (!txt || txt.length > 260 || BAD.test(txt) || seen.has(j.id || txt)) continue;
+          seen.add(j.id || txt); return { txt, live: true };
+        } catch (_) { clearTimeout(to); break; }
       }
+      const left = FALLBACK.filter(f => !seen.has(f)); const f = (left.length ? left : FALLBACK)[Math.floor(Math.random() * (left.length || FALLBACK.length))];
+      seen.add(f); return { txt: f, live: false };
     }
-    function step(now) {
-      raf = 0; if (!on) return;
-      const dt = Math.min(40, now - last) / 16.67; last = now;
-      const floor = scrollY + innerHeight - 6, left = scrollX + 2, right = scrollX + innerWidth - 2;
-      for (const b of bodies) {
-        b.ground = false;
-        if (b === drag) continue;
-        if (b.wait > 0) { b.wait -= dt; continue; }
-        b.vy += 0.6 * dt; b.vx *= Math.pow(0.995, dt);
-        b.vx = Math.max(-45, Math.min(45, b.vx)); b.vy = Math.max(-45, Math.min(45, b.vy));
-        b.x += b.vx * dt; b.y += b.vy * dt; b.a += b.va * dt;
-        if (b.y + b.h > floor) { b.y = floor - b.h; b.vy = b.vy > 3 ? -b.vy * 0.32 : 0; b.vx *= 0.82; b.ground = true; }
-        if (b.x < left) { b.x = left; b.vx = Math.abs(b.vx) * 0.5; }
-        if (b.x + b.w > right) { b.x = right - b.w; b.vx = -Math.abs(b.vx) * 0.5; }
-        if (b.y < scrollY - 2000) b.y = scrollY - 2000;
-      }
-      for (let it = 0; it < 3; it++) for (let i = 0; i < bodies.length; i++) for (let j = i + 1; j < bodies.length; j++) collide(bodies[i], bodies[j]);
-      for (const b of bodies) {
-        if (b.ground && b !== drag) { b.va *= 0.7; b.a += (b.rest - b.a) * 0.08; }
-        const lim = Math.min(25, 900 / Math.max(40, b.w));
-        b.a = Math.max(-lim, Math.min(lim, b.a));
-        b.el.style.transform = 'translate(' + (b.x - b.x0).toFixed(1) + 'px,' + (b.y - b.y0).toFixed(1) + 'px) rotate(' + b.a.toFixed(2) + 'deg)';
-      }
-      raf = requestAnimationFrame(step);
+    async function next() {
+      if (busy) return; busy = true;
+      const p = $('.fact-text', card); card.classList.add('loading'); p.textContent = 'consulting the archives';
+      const f = await grab();
+      n++; $('.fact-n', card).textContent = 'absurd fact no. ' + n;
+      $('.fact-src', card).textContent = f.live ? 'via uselessfacts' : 'from the vault';
+      card.classList.remove('loading'); p.textContent = f.txt;
+      p.animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'ease-out' });
+      Sound.bolt(); busy = false;
     }
-    function reset() {
-      if (!on) return; on = false; drag = null;
-      cancelAnimationFrame(raf); raf = 0;
-      pill.classList.remove('show');
-      root.classList.remove('gravity-on');
-      appleBtn.setAttribute('aria-label', 'Turn on gravity');
-      bodies.forEach((b, k) => { b.el.style.transitionDelay = (k * 8) + 'ms'; b.el.classList.add('g-back'); b.el.style.transform = ''; });
-      const done = bodies; bodies = [];
-      setTimeout(() => done.forEach(b => { b.el.classList.remove('g-body', 'g-back'); b.el.style.transitionDelay = ''; if (b.el.dataset.gInline) { b.el.style.display = ''; delete b.el.dataset.gInline; } }), 900 + done.length * 8);
+    function open() {
+      if (!card) build(); place();
+      card.classList.add('show'); nerdBtn.classList.add('on'); nerdBtn.setAttribute('aria-expanded', 'true');
+      doc.addEventListener('keydown', esc); doc.addEventListener('pointerdown', outside, true); addEventListener('resize', place);
+      next();
     }
-    let lastPt = null;
-    doc.addEventListener('pointerdown', (e) => {
-      if (!on) return;
-      const t = e.target.closest('.g-body'); if (!t) return;
-      const b = bodies.find(b => b.el === t); if (!b) return;
-      e.preventDefault();
-      drag = b; b.gx = e.pageX - b.x; b.gy = e.pageY - b.y; b.wait = 0;
-      lastPt = { x: e.pageX, y: e.pageY, t: performance.now() };
-      try { t.setPointerCapture(e.pointerId); } catch (_) {}
-      t.classList.add('grabbing');
-    });
-    doc.addEventListener('pointermove', (e) => {
-      if (!drag) return;
-      const nx = e.pageX - drag.gx, ny = e.pageY - drag.gy, now = performance.now();
-      const dtm = Math.max(8, now - lastPt.t) / 16.67;
-      drag.vx = (e.pageX - lastPt.x) / dtm; drag.vy = (e.pageY - lastPt.y) / dtm;
-      drag.va = drag.vx * 0.4;
-      drag.x = nx; drag.y = ny; lastPt = { x: e.pageX, y: e.pageY, t: now };
-    });
-    const release = () => { if (!drag) return; drag.el.classList.remove('grabbing'); drag.vx = Math.max(-45, Math.min(45, drag.vx)); drag.vy = Math.max(-45, Math.min(45, drag.vy)); drag = null; };
-    doc.addEventListener('pointerup', release); doc.addEventListener('pointercancel', release);
-    doc.addEventListener('click', (e) => { if (on && e.target.closest('.g-body')) { e.preventDefault(); e.stopPropagation(); } }, true);
-    appleBtn.addEventListener('click', () => { if (!on) start(); });
-    pill.addEventListener('click', reset);
-    doc.addEventListener('keydown', (e) => { if (e.key === 'Escape') reset(); });
-    window.__gravity = { start, reset, count: () => bodies.length, on: () => on };
+    function close() {
+      if (!card) return; card.classList.remove('show'); nerdBtn.classList.remove('on'); nerdBtn.setAttribute('aria-expanded', 'false');
+      doc.removeEventListener('keydown', esc); doc.removeEventListener('pointerdown', outside, true); removeEventListener('resize', place);
+    }
+    const esc = (e) => { if (e.key === 'Escape') close(); };
+    const outside = (e) => { if (!card.contains(e.target) && !nerdBtn.contains(e.target)) close(); };
+    nerdBtn.addEventListener('click', () => { card && card.classList.contains('show') ? close() : open(); });
   })();
 
   /* ---------- Dot grid that follows the cursor ---------- */
@@ -715,6 +672,6 @@
 
   try {
     console.log('%c  \u2584\u2588\u2588\u2588\u2588\u2588\u2584\n \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\n  \u25CF      \u25CF', 'color:#14a05a;font-family:monospace;line-height:1.1');
-    console.log('Hey, curious one. Try the apple in the header, or say hi at wasaiuahmed09@gmail.com');
+    console.log('Hey, curious one. Try the glasses in the header, or say hi at wasaiuahmed09@gmail.com');
   } catch (_) {}
 })();

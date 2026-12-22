@@ -32,6 +32,8 @@
       const swing = svgEl('g', { class: 'egg-swing' });
       while (g.firstChild) swing.appendChild(g.firstChild);
       g.appendChild(swing);
+      const hit = svgEl('rect', { x: x - 8, y: y - 8, width: 86, height: 146, fill: 'transparent', 'pointer-events': 'all', class: 'egg-door-hit' });
+      g.appendChild(hit);
       swing.style.transformOrigin = x + 'px ' + y + 'px';
       g.classList.add('egg-door'); g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button');
       g.setAttribute('aria-label', 'Kick this door open');
@@ -40,6 +42,7 @@
         const frame = svgEl('rect', { x, y, width: 70, height: 130, rx: 2, class: 'door-frame' });
         g.insertBefore(frame, swing);
         g.classList.remove('door-closed'); g.classList.add('door-open');
+        hit.remove();
         swing.style.transform = 'rotate(' + (-26 - Math.random() * 12) + 'deg)';
         snd('thump'); burst(g, ['\u2726', '\u00b7', '\u2727'], 7, 1.6);
         if (++opened === shut.length) setTimeout(walk, 650);
@@ -173,106 +176,6 @@
       $('span:nth-child(2)', toast).textContent = 'sent. feels better already';
       $('.egg-send', toast).remove();
       setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 400); }, 1800);
-    });
-  }
-
-  /* ---------- time, warped ---------- */
-  if (page === 'time-fast-forwarded') {
-    const vids = $$('video'), desc = $('.section-desc');
-    if (vids.length && desc) {
-      const MOODS = { 1: 'real time', 2: 'a slow day', 4: 'a good day', 8: 'deep work', 16: 'how it actually felt' };
-      const ctl = el('div', 'egg-warp', '<span class="egg-hg" aria-hidden="true">\u231B</span><span class="mono egg-warp-l">warp</span>' +
-        Object.keys(MOODS).map(x => '<button type="button" class="mono" data-x="' + x + '">' + x + 'x</button>').join('') + '<span class="egg-mood">real time</span>');
-      desc.after(ctl);
-      let rate = 1;
-      const apply = (v) => { v.defaultPlaybackRate = rate; v.playbackRate = rate; };
-      vids.forEach(v => { v.addEventListener('play', () => apply(v)); v.addEventListener('loadedmetadata', () => apply(v)); });
-      const set = (x) => {
-        rate = x; vids.forEach(apply);
-        $$('button', ctl).forEach(b => b.classList.toggle('on', +b.dataset.x === x));
-        $('.egg-mood', ctl).textContent = MOODS[x];
-        ctl.style.setProperty('--spin', (2.4 / x) + 's');
-        ctl.classList.toggle('warping', x > 1);
-        tone(300 + x * 60, 0.07, { vol: 0.02, slide: x * 40 });
-        if (x === 16) burst($('.egg-hg', ctl), ['\u23F1', '\u26A1', '\u2726'], 10);
-      };
-      $$('button', ctl).forEach(b => b.addEventListener('click', () => set(+b.dataset.x)));
-      set(1);
-    }
-  }
-
-  /* ---------- content, spin for me ---------- */
-  if (page === 'content') {
-    const items = $$('.reel-card, .video-entry, .article-list li');
-    const desc = $('.subpage-content > .section-desc');
-    const title = (n) => { const h = $('h3', n) || $('a', n); return (h ? h.textContent : n.textContent).trim().replace(/\s+/g, ' '); };
-    if (items.length > 2 && desc) {
-      const wrap = el('div', 'egg-race');
-      const btn = el('button', 'egg-pill mono', '\u21BB cannot pick? spin');
-      btn.type = 'button';
-      const slot = el('span', 'egg-slot', '');
-      wrap.append(btn, slot); desc.after(wrap);
-      let busy = false, last = -1;
-      btn.addEventListener('click', () => {
-        if (busy) return; busy = true;
-        $$('.egg-picked').forEach(n => n.classList.remove('egg-picked'));
-        let pick; do { pick = Math.floor(Math.random() * items.length); } while (pick === last && items.length > 1); last = pick;
-        const steps = 16 + Math.floor(Math.random() * 6); let s = 0, idx = Math.floor(Math.random() * items.length);
-        const roll = () => {
-          idx = s === steps ? pick : (idx + 1) % items.length;
-          slot.textContent = title(items[idx]); slot.classList.remove('tick'); void slot.offsetWidth; slot.classList.add('tick');
-          tone(s === steps ? 990 : 420 + s * 12, 0.035, { vol: 0.016 });
-          if (s++ < steps) setTimeout(roll, reduce ? 0 : 40 + Math.pow(s / steps, 3) * 260);
-          else {
-            const n = items[pick]; n.classList.add('egg-picked');
-            slot.innerHTML = '\u2192 <b>' + title(n) + '</b>';
-            setTimeout(() => n.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }), 350);
-            setTimeout(() => burst(n, ['\u2726', '\u2605'], 8), 900);
-            busy = false; btn.innerHTML = '\u21BB spin again';
-          }
-        };
-        roll();
-      });
-    }
-  }
-
-  /* ---------- people, one tiny ritual each ---------- */
-  if (page === 'people') {
-    const RIT = {
-      'Mourinho': ['\u26BD', 'park the bus', (box, n) => {
-        let bus = $('.egg-bus', box);
-        if (!bus) { bus = el('span', 'egg-bus', '\uD83D\uDE8C'); box.appendChild(bus); }
-        bus.classList.remove('parked'); void bus.offsetWidth; requestAnimationFrame(() => bus.classList.add('parked'));
-        tone(196, 0.18, { type: 'sawtooth', vol: 0.02 }); setTimeout(() => tone(147, 0.25, { type: 'sawtooth', vol: 0.02 }), 200);
-        return n === 1 ? 'bus parked. clean sheet' : 'bus parked. clean sheet no. ' + n;
-      }],
-      'Shaan': ['\uD83C\uDF99\uFE0F', 'my first million', (box, n, lab) => {
-        const t0 = performance.now();
-        const run = (now) => { const k = Math.min(1, (now - t0) / 1100), v = Math.round((1 - Math.pow(1 - k, 3)) * 1e6 * n);
-          lab.textContent = '$' + fmt(v) + (k === 1 ? (n === 1 ? '. the first million' : '. million number ' + n) : '');
-          if (k < 1) requestAnimationFrame(run); else snd('bolt'); };
-        requestAnimationFrame(run); return null;
-      }],
-      'Farza': ['\uD83D\uDD28', 'ship something', (box, n) => {
-        burst(box, ['\uD83D\uDE80', '\u2726'], 6); snd('jump');
-        return n >= 10 ? 'v' + n + ' shipped. ok you are basically farza now' : 'shipped v' + n + '. keep building';
-      }],
-      'Soph': ['\uD83D\uDE45', 'ask for something', (box, n) => {
-        const yes = n >= 4 && Math.random() < 0.3;
-        const st = el('span', 'egg-no' + (yes ? ' yes' : ''), yes ? 'yes' : 'no');
-        st.style.setProperty('--r', (Math.random() * 30 - 15) + 'deg'); st.style.left = (55 + Math.random() * 35) + '%';
-        box.appendChild(st); setTimeout(() => st.remove(), 2600);
-        if (yes) { snd('fanfare'); return 'a yes after ' + (n - 1) + ' no\u2019s. told you'; }
-        snd('bonk'); return n + (n === 1 ? ' rejection' : ' rejections') + '. that is the whole point';
-      }]
-    };
-    $$('.person-entry').forEach(box => {
-      const h = $('h3', box); const key = Object.keys(RIT).find(k => h && h.textContent.includes(k)); if (!key) return;
-      const [glyph, label, act] = RIT[key]; let n = 0;
-      const b = el('button', 'egg-ritual', glyph); b.type = 'button'; b.setAttribute('aria-label', label); b.title = label;
-      const lab = el('span', 'egg-ritual-l mono', '');
-      h.append(b, lab); box.classList.add('egg-person');
-      b.addEventListener('click', () => { n++; b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); const t = act(box, n, lab); if (t != null) lab.textContent = t; });
     });
   }
 
