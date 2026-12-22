@@ -1354,33 +1354,6 @@ html.spot body::before { opacity: 1; }
   pointer-events: none;
 }
 
-/* Keycap hints */
-kbd, .key-hint {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  line-height: 1;
-  font-weight: 500;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 17px;
-  height: 17px;
-  padding: 0 4px;
-  border: 1px solid var(--border-strong);
-  border-bottom-width: 2px;
-  border-radius: 4px;
-  color: var(--text-tertiary);
-  background: var(--surface);
-  vertical-align: 1px;
-}
-.nav-links a .key-hint { margin-right: 6px; transition: transform .15s ease, color .15s ease, border-color .15s ease; }
-.nav-links a:hover .key-hint { color: var(--text); border-color: var(--text); transform: translateY(1px); border-bottom-width: 1px; }
-.subpage-back .key-hint { margin-left: 8px; }
-@media (hover: none), (pointer: coarse) {
-  .key-hint, .road-sign-keys { display: none; }
-}
-.nav-links { align-items: center; }
-
 /* Theme toggle */
 .theme-toggle {
   appearance: none;
@@ -1523,112 +1496,6 @@ section:hover > h2::before, .subpage-content:hover > h1::before { transform: rot
 
 ::selection { background: var(--volt); color: #fff; }
 
-/* Keyboard help */
-.kb-help {
-  position: fixed; inset: 0; z-index: 70;
-  display: grid; place-items: center;
-  background: var(--scrim);
-  opacity: 0; pointer-events: none;
-  transition: opacity .18s ease;
-  padding: 20px;
-}
-.kb-help.open { opacity: 1; pointer-events: auto; }
-.kb-card {
-  width: min(340px, 100%);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 20px 22px 18px;
-  box-shadow: 0 24px 60px -20px rgba(0,0,0,.35);
-  transform: translateY(8px) scale(.97);
-  transition: transform .25s cubic-bezier(.3,1.4,.5,1);
-}
-.kb-help.open .kb-card { transform: none; }
-.kb-title { font-family: var(--font-brand); font-weight: 500; font-size: 17px; letter-spacing: -.02em; margin-bottom: 12px; }
-.kb-card ul { list-style: none; display: grid; gap: 7px; }
-.kb-card li { display: flex; align-items: center; gap: 5px; font-size: 14px; color: var(--text-secondary); }
-.kb-card li span { margin-left: 8px; }
-.kb-foot { margin-top: 14px; font-size: 12.5px; color: var(--text-tertiary); }
-
-/* The road, a tiny EV you can drive */
-.road {
-  position: relative;
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
-  height: 196px;
-  margin-top: 24px;
-  overflow: hidden;
-  user-select: none;
-  -webkit-user-select: none;
-}
-.road-sky { position: absolute; left: 0; top: 0; display: block; }
-.road-line {
-  position: absolute; left: 0; right: 0; bottom: 33px; height: 2px;
-  background-image: linear-gradient(90deg, var(--border-strong) 0 10px, transparent 10px 18px);
-  background-size: 18px 2px;
-}
-.road.moving .road-line { animation: roadScroll .4s linear infinite; }
-@keyframes roadScroll { to { background-position: -18px 0; } }
-.road-charger { position: absolute; bottom: 35px; left: max(16px, min(8vw, 120px)); width: 24px; height: 40px; }
-.road-charger svg { width: 100%; height: 100%; display: block; }
-.ch-post { fill: var(--text); }
-.ch-screen { fill: var(--border-strong); transition: fill .2s ease; }
-.road.charging .ch-screen { fill: var(--volt); animation: blinkScreen .8s steps(1) infinite; }
-@keyframes blinkScreen { 50% { fill: var(--text-tertiary); } }
-.ev {
-  position: absolute; left: 0; bottom: 35px;
-  width: 60px; height: 30px;
-  padding: 0; border: 0; background: none;
-  cursor: pointer;
-  will-change: transform;
-  -webkit-tap-highlight-color: transparent;
-}
-.ev svg { width: 100%; height: 100%; display: block; overflow: visible; transition: transform .15s ease; }
-.ev:hover svg { transform: translateY(-2px); }
-.ev:focus-visible { outline: 2px solid var(--volt); outline-offset: 4px; border-radius: 4px; }
-.c-body { fill: var(--volt); }
-.c-glass { fill: var(--glass); }
-.c-head { fill: #FFD25A; }
-.c-tail { fill: #FF6B5A; }
-.c-bolt { fill: #fff; }
-.c-wheels { fill: var(--text); }
-.c-hub { fill: var(--bg); }
-.road.moving .ev svg { animation: bump .18s steps(2) infinite; }
-@keyframes bump { 50% { transform: translateY(-1px); } }
-.road.turbo .c-body { animation: turbo .5s linear infinite; }
-@keyframes turbo { 0% { fill: #14A05A; } 33% { fill: #3B82F6; } 66% { fill: #F59E0B; } 100% { fill: #14A05A; } }
-.ev-bubble {
-  position: absolute; bottom: calc(100% + 6px); left: 50%;
-  transform: translate(-50%, 4px);
-  font-family: var(--font-mono); font-size: 10px; white-space: nowrap;
-  background: var(--text); color: var(--bg);
-  padding: 2px 6px; border-radius: 5px;
-  opacity: 0; pointer-events: none;
-}
-.ev.honk .ev-bubble { animation: honk 1.2s ease forwards; }
-@keyframes honk { 0% { opacity: 0; transform: translate(-50%, 4px); } 15%, 70% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, -6px); } }
-.road-hud {
-  position: absolute; left: max(16px, min(8vw, 120px)); bottom: 6px;
-  display: flex; align-items: center; gap: 8px;
-  font-size: 12px; color: var(--text-tertiary);
-  margin: 0;
-}
-.batt { flex-shrink: 0; box-sizing: border-box; margin-right: 4px; width: 22px; height: 11px; border: 1.5px solid var(--text-tertiary); border-radius: 2px; position: relative; padding: 1px; }
-.batt::after { content: ''; position: absolute; right: -4px; top: 2px; width: 2px; height: 3px; background: var(--text-tertiary); }
-.batt i { display: block; height: 100%; width: 100%; background: var(--volt); border-radius: 1px; }
-.road.low .batt i { background: #E5484D; }
-.batt-num { color: var(--text-secondary); min-width: 34px; }
-.road-msg { margin-left: 2px; }
-.road-sign {
-  position: absolute; right: max(16px, min(8vw, 120px)); bottom: 6px;
-  font-size: 12px; color: var(--text-tertiary); margin: 0;
-}
-.road-sign kbd { margin: 0 2px; }
-@media (max-width: 600px) {
-  .road { height: 176px; }
-  .road-sign { display: none; }
-}
-
 /* index footer sits a bit closer to the road */
 .site-footer { padding-bottom: 24px; }
 .subpage-content { padding-bottom: 40px; }
@@ -1636,5 +1503,156 @@ section:hover > h2::before, .subpage-content:hover > h1::before { transform: rot
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
   .reveal-section, .reveal-section .h-timeline-line, .reveal-section .h-timeline-dot { opacity: 1 !important; transform: none !important; }
+}
+
+
+
+/* ---------- v2, Dec 2026 ---------- */
+:root { --cloud: #E7E2D6; --ink-0: #1F7A4D; --ink-1: #B8322A; --ink-2: #2B4E9B; --ink-3: #6A3FA0; --ink-4: #8A5A2B; }
+:root[data-theme="dark"] { --cloud: #1E1D1A; --ink-0: #4ED68C; --ink-1: #FF7A6E; --ink-2: #86A8FF; --ink-3: #C39BFF; --ink-4: #E0A86A; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --cloud: #1E1D1A; --ink-0: #4ED68C; --ink-1: #FF7A6E; --ink-2: #86A8FF; --ink-3: #C39BFF; --ink-4: #E0A86A; } }
+
+/* Header never wraps on desktop */
+nav { align-items: flex-start; }
+.nav-left { min-width: 0; flex-shrink: 0; }
+.location-widget, .last-updated { white-space: nowrap; }
+.nav-links { flex-shrink: 0; white-space: nowrap; margin-left: auto; }
+.header-tools { display: flex; gap: 8px; align-items: center; flex-shrink: 0; margin-top: -4px; }
+.site-header nav { gap: 28px; }
+@media (max-width: 600px) {
+  .site-header { position: relative; }
+  .site-header .header-tools { position: absolute; right: 0; top: 38px; margin: 0; }
+  .site-header .header-tools .tool-btn { width: 30px; height: 30px; }
+  .nav-links { margin-left: 0; }
+}
+.tool-btn {
+  appearance: none; border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  width: 32px; height: 32px; border-radius: 10px; display: inline-grid; place-items: center; cursor: pointer;
+  transition: transform .2s cubic-bezier(.3,1.6,.5,1), border-color .15s ease; flex-shrink: 0; padding: 0;
+}
+.tool-btn:hover { border-color: var(--border-strong); transform: rotate(-10deg) scale(1.06); }
+.tool-btn:active { transform: scale(.9); }
+.tool-btn:focus-visible { outline: 2px solid var(--volt); outline-offset: 2px; }
+.apple-btn svg { width: 15px; height: 16px; }
+.apple-btn:hover svg { animation: appleWobble .6s ease; }
+@keyframes appleWobble { 25% { transform: rotate(-12deg); } 60% { transform: rotate(8deg); } }
+.ap-red { fill: #E5484D; } .ap-leaf { fill: var(--volt); } .ap-stem { fill: var(--text); } .ap-shine { fill: #FFB4B0; }
+.gravity-on .apple-btn { border-color: var(--volt); }
+
+/* Flight card */
+.location-widget { position: relative; cursor: pointer; border-radius: 6px; }
+.location-widget:focus-visible { outline: 2px solid var(--volt); outline-offset: 3px; }
+.flight-card {
+  position: absolute; top: calc(100% + 10px); left: -10px; z-index: 30;
+  width: 270px; padding: 12px 14px 12px; border-radius: 14px;
+  background: var(--surface); border: 1px solid var(--border);
+  box-shadow: 0 18px 40px -18px rgba(0,0,0,.35);
+  white-space: normal; color: var(--text-secondary);
+  opacity: 0; transform: translateY(-4px) scale(.98); transform-origin: 20px 0;
+  pointer-events: none; transition: opacity .18s ease, transform .22s cubic-bezier(.3,1.4,.5,1);
+}
+.location-widget:hover .flight-card, .location-widget:focus-visible .flight-card, .location-widget.open .flight-card { opacity: 1; transform: none; pointer-events: auto; }
+.flight-card svg { width: 100%; height: auto; display: block; overflow: visible; }
+.fc-arc { fill: none; stroke: var(--border-strong); stroke-width: 1.4; stroke-dasharray: 3 4; }
+.fc-dot { fill: var(--text-tertiary); } .fc-dot.home { fill: var(--volt); }
+.flight-card text { font-family: var(--font-mono); font-size: 9.5px; fill: var(--text-tertiary); }
+.fc-plane { fill: var(--text); }
+.fc-line { margin-top: 6px; font-size: 13px; color: var(--text); line-height: 1.4; }
+.fc-sub { font-size: 12px; color: var(--text-tertiary); line-height: 1.45; margin-top: 2px; }
+
+/* Passport */
+.place-tag.is-stamped { border-color: var(--volt); }
+.place-tag.active.is-stamped { border-color: var(--text); }
+.passport { margin-top: 14px; }
+.passport-hint { font-size: 12.5px; color: var(--text-tertiary); }
+.passport-page, .passport-meta { display: none; }
+.passport.has-stamps .passport-hint { display: none; }
+.passport.has-stamps .passport-page { display: block; }
+.passport.has-stamps .passport-meta { display: flex; }
+.passport-page {
+  position: relative; margin-top: 6px; padding: 14px 16px 10px;
+  border-radius: 14px; border: 1px dashed var(--border-strong);
+  background:
+    repeating-linear-gradient(0deg, transparent 0 21px, var(--border) 21px 22px),
+    var(--surface);
+  min-height: 112px;
+}
+.stamps { display: flex; flex-wrap: wrap; align-items: center; padding-left: 10px; }
+.stamp {
+  width: 92px; height: 92px; margin-left: -10px; margin-bottom: -6px;
+  transform: translateY(var(--y)) rotate(var(--r));
+  color: var(--ink-0); mix-blend-mode: multiply; opacity: .9;
+}
+:root[data-theme="dark"] .stamp, :root[data-theme="dark"] .stamp-final { mix-blend-mode: screen; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .stamp, :root:not([data-theme="light"]) .stamp-final { mix-blend-mode: screen; } }
+.stamp[data-ink="1"] { color: var(--ink-1); } .stamp[data-ink="2"] { color: var(--ink-2); }
+.stamp[data-ink="3"] { color: var(--ink-3); } .stamp[data-ink="4"] { color: var(--ink-4); }
+.stamp svg, .stamp-final svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.stamp text, .stamp-final text { font-family: var(--font-mono); fill: currentColor; }
+.s-thick { fill: none; stroke: currentColor; stroke-width: 3.2; }
+.s-thin { fill: none; stroke: currentColor; stroke-width: 1.2; }
+.s-fill { fill: currentColor; }
+.stamp-final {
+  position: absolute; left: 50%; top: 50%; width: 260px; height: 90px;
+  transform: translate(-50%, -50%) rotate(-9deg); color: var(--ink-1); pointer-events: none; opacity: .92;
+  mix-blend-mode: multiply;
+}
+.passport-meta { align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; font-size: 12.5px; color: var(--text-tertiary); }
+.passport.complete .passport-count { color: var(--volt); }
+.passport-clear { appearance: none; border: 0; background: none; color: var(--text-tertiary); font: inherit; cursor: pointer; padding: 6px 0; border-bottom: 1px dashed var(--border-strong); }
+.passport-clear:hover { color: var(--text); }
+@media (max-width: 520px) {
+  .stamp { width: 74px; height: 74px; margin-left: -6px; }
+  .stamp-final { width: 230px; height: 80px; }
+}
+
+/* Gravity */
+.g-body { transition: none !important; animation: none !important; opacity: 1 !important; will-change: transform; position: relative; z-index: 4; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.g-body.grabbing { cursor: grabbing; z-index: 6; }
+.g-body.g-back { transition: transform .75s cubic-bezier(.3,1.25,.5,1) !important; }
+.g-reset {
+  position: fixed; left: 50%; top: 18px; z-index: 80;
+  transform: translate(-50%, -70px);
+  appearance: none; border: 0; cursor: pointer;
+  font: 500 13px var(--font-sans); padding: 9px 16px; border-radius: 999px;
+  background: var(--text); color: var(--bg);
+  box-shadow: 0 10px 30px -10px rgba(0,0,0,.4);
+  transition: transform .35s cubic-bezier(.3,1.4,.5,1), opacity .2s ease, visibility 0s linear .35s;
+  opacity: 0; visibility: hidden;
+}
+.g-reset.show { transform: translate(-50%, 0); opacity: 1; visibility: visible; transition: transform .35s cubic-bezier(.3,1.4,.5,1), opacity .2s ease; }
+.g-reset:hover { transform: translate(-50%, 0) scale(1.04); }
+
+/* The road v2 */
+.road {
+  position: relative; width: 100vw; margin-left: calc(50% - 50vw);
+  height: 210px; margin-top: 28px; overflow: hidden;
+  user-select: none; -webkit-user-select: none; touch-action: manipulation;
+}
+.road.playing { cursor: pointer; }
+.road-canvas { position: absolute; inset: 0; display: block; }
+.ev { position: absolute; bottom: 36px; width: 60px; height: 32px; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 6px; -webkit-tap-highlight-color: transparent; }
+.ev:focus-visible { outline: 2px solid var(--volt); outline-offset: 4px; }
+.road-hud {
+  position: absolute; left: max(18px, min(8vw, 120px)); bottom: 7px;
+  display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--text-tertiary); white-space: nowrap;
+}
+.batt { flex-shrink: 0; box-sizing: border-box; width: 22px; height: 11px; border: 1.5px solid var(--text-tertiary); border-radius: 2px; position: relative; padding: 1px; margin-right: -4px; }
+.batt::after { content: ''; position: absolute; right: -4px; top: 2px; width: 2px; height: 4px; background: var(--text-tertiary); }
+.batt i { display: block; height: 100%; width: 100%; background: var(--volt); border-radius: 1px; transition: width .2s linear; }
+.road.low .batt i { background: #E5484D; }
+.batt-num { color: var(--text-secondary); margin-left: 4px; }
+.odo, .hud-bolts { display: none; color: var(--text-secondary); }
+.road.playing .odo, .road.playing .hud-bolts { display: inline; }
+.road-right { position: absolute; right: max(18px, min(8vw, 120px)); bottom: 4px; display: flex; align-items: center; gap: 12px; }
+.road-sign { font-size: 12px; color: var(--text-tertiary); }
+.mute { appearance: none; border: 0; background: none; color: var(--text-tertiary); width: 26px; height: 26px; display: grid; place-items: center; cursor: pointer; border-radius: 6px; padding: 0; }
+.mute:hover { color: var(--text); background: var(--bg-subtle); }
+.mute svg { width: 14px; height: 13px; fill: currentColor; }
+@media (max-width: 600px) {
+  .road { height: 196px; }
+  .road-sign { display: none; }
+  .road-hud { gap: 8px; max-width: calc(100% - 70px); }
+  .road-msg { overflow: hidden; text-overflow: ellipsis; }
 }
 
