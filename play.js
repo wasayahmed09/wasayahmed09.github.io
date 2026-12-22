@@ -682,9 +682,13 @@
       raf = 0;
       const dt = Math.min(50, now - last) / 16.67; last = now;
       update(dt); draw();
-      const ambient = !reduce;
+      const ambient = !reduce && now < ambientUntil;
       if (inView && (ambient || state !== 'idle' || battery < 100 || parts.length)) raf = requestAnimationFrame(frame);
     }
+    let ambientUntil = 0;
+    function wake() { ambientUntil = performance.now() + 7000; loop(); }
+    road.addEventListener('pointermove', () => { if (inView) wake(); }, { passive: true });
+    addEventListener('scroll', () => { if (inView && !raf) wake(); }, { passive: true });
     function loop() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
 
     evBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); if (state === 'over' && overT < 25) return; startTrip(); });
@@ -702,7 +706,7 @@
       if (state === 'over' && overT < 25) return;
       startTrip();
     });
-    new IntersectionObserver(([en]) => { inView = en.isIntersecting; if (inView) loop(); }, { threshold: 0.05 }).observe(road);
+    new IntersectionObserver(([en]) => { inView = en.isIntersecting; if (inView) wake(); }, { threshold: 0.05 }).observe(road);
     let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(layout, 120); });
     say(idleMsg()); layout(); hud();
     road.__debug = () => ({ state, battery: Math.round(battery), dist: Math.round(dist), bolts, items: items.length, carY: Math.round(carY), best });
