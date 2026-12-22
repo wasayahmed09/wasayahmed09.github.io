@@ -1550,8 +1550,7 @@ nav { align-items: flex-start; }
 .fact-card.loading .fact-text { color: var(--text-tertiary); }
 .fact-card.loading .fact-text::after { content: '...'; display: inline-block; width: 1.2em; overflow: hidden; vertical-align: bottom; animation: factDots 1s steps(4) infinite; }
 @keyframes factDots { from { width: 0; } to { width: 1.2em; } }
-.fact-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.fact-src { font-size: 10.5px; color: var(--text-tertiary); }
+.fact-foot { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
 .fact-more { font: inherit; font-size: 12px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; transition: border-color var(--transition), transform .15s; }
 .fact-more:hover { border-color: var(--volt); }
 .fact-more:active { transform: scale(.95); }

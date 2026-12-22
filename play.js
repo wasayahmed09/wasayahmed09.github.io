@@ -295,7 +295,7 @@
     const seen = new Set(); let n = 0, card = null, busy = false;
     const build = () => {
       card = el('div', 'fact-card', '<div class="fact-top"><span class="mono fact-n"></span><button type="button" class="fact-x" aria-label="Close">\u00D7</button></div>' +
-        '<p class="fact-text" aria-live="polite"></p><div class="fact-foot"><span class="fact-src mono"></span><button type="button" class="fact-more">another \u21BB</button></div>');
+        '<p class="fact-text" aria-live="polite"></p><div class="fact-foot"><button type="button" class="fact-more">another \u21BB</button></div>');
       card.setAttribute('role', 'dialog'); card.setAttribute('aria-label', 'Absurd fact');
       doc.body.appendChild(card);
       $('.fact-x', card).addEventListener('click', close);
@@ -326,7 +326,6 @@
       const p = $('.fact-text', card); card.classList.add('loading'); p.textContent = 'consulting the archives';
       const f = await grab();
       n++; $('.fact-n', card).textContent = 'absurd fact no. ' + n;
-      $('.fact-src', card).textContent = f.live ? 'via uselessfacts' : 'from the vault';
       card.classList.remove('loading'); p.textContent = f.txt;
       p.animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'ease-out' });
       Sound.bolt(); busy = false;
