@@ -326,11 +326,11 @@
       const LOADERS = ['shaking the trivia jar', 'digging up nonsense', 'bribing a librarian', 'poking a brain cell', 'checking weird corners', 'fishing for oddities'];
       const p = $('.fact-text', card); card.classList.add('loading');
       p.innerHTML = '<span class="fact-loader" aria-hidden="true"><i></i><i></i><i></i></span><span class="mono fact-wait">' + LOADERS[Math.floor(Math.random() * LOADERS.length)] + '</span>';
-      const f = await grab();
+      const [f] = await Promise.all([grab(), new Promise(r => setTimeout(r, 2000 + Math.floor(Math.random() * 600)))]);
       n++; $('.fact-n', card).textContent = 'absurd fact no. ' + n;
       card.classList.remove('loading'); p.textContent = f.txt;
       p.animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'ease-out' });
-      Sound.bolt(); busy = false;
+      if (card.classList.contains('show')) Sound.bolt(); busy = false;
     }
     function open() {
       if (!card) build(); place();
