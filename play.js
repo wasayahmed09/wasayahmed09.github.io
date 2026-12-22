@@ -53,7 +53,7 @@
       bolt() { tone(1046, 0.06, { vol: 0.025 }); tone(1568, 0.09, { vol: 0.025, delay: 0.06 }); },
       bonk() { tone(200, 0.32, { type: 'sawtooth', vol: 0.03, slide: -140 }); },
       fanfare() { [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.16, { vol: 0.03, delay: i * 0.1 })); },
-      thump,
+      thump, tone,
       get muted() { return muted; },
       toggle() { muted = !muted; store.set('wasay-muted', muted); subs.forEach(f => f()); },
       on(f) { subs.push(f); }
@@ -126,6 +126,8 @@
       ], { duration: rand(900, 1400), easing: 'cubic-bezier(.2,.7,.3,1)' }).onfinish = () => s.remove();
     }
   }
+
+  window.__w = { Sound, burst };
 
   /* ---------- Passport stamps on places ---------- */
   const PLACES = [
