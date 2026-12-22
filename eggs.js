@@ -45,19 +45,26 @@
         hit.remove();
         swing.style.transform = 'rotate(' + (-26 - Math.random() * 12) + 'deg)';
         snd('thump'); burst(g, ['\u2726', '\u00b7', '\u2727'], 7, 1.6);
-        if (++opened === shut.length) setTimeout(walk, 650);
+        if (++opened === shut.length) setTimeout(() => walk(x + 35, y + 130), 650);
       };
       g.addEventListener('click', kick);
       g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); kick(); } });
     });
-    function walk() {
+    function walk(tx, ty) {
       const me = svgEl('g', { class: 'egg-walker' });
       me.innerHTML = '<circle cx="0" cy="-34" r="5"/><line x1="0" y1="-29" x2="0" y2="-12"/><line class="egg-arm" x1="0" y1="-24" x2="7" y2="-17"/><line class="egg-leg1" x1="0" y1="-12" x2="-5" y2="0"/><line class="egg-leg2" x1="0" y1="-12" x2="5" y2="0"/>';
       doors.appendChild(me);
       const cap = el('figcaption', 'egg-cap mono', 'no closed doors left. now go make one');
       doors.parentNode.appendChild(cap);
-      if (reduce) { me.style.transform = 'translate(560px,160px)'; return; }
-      me.animate([{ transform: 'translate(-20px,160px)' }, { transform: 'translate(620px,160px)' }], { duration: 5200, easing: 'linear', fill: 'forwards' });
+      const gx = tx || 300, gy = ty || 160;
+      if (reduce) { me.style.transform = 'translate(' + gx + 'px,' + (gy - 12) + 'px) scale(.85)'; return; }
+      const dur = Math.max(1800, Math.round((gx + 20) * 6.5));
+      me.animate([
+        { transform: 'translate(-20px,' + gy + 'px) scale(1)', opacity: 1, offset: 0 },
+        { transform: 'translate(' + gx + 'px,' + gy + 'px) scale(1)', opacity: 1, offset: 0.72 },
+        { transform: 'translate(' + gx + 'px,' + (gy - 10) + 'px) scale(.9)', opacity: 1, offset: 0.8 },
+        { transform: 'translate(' + gx + 'px,' + (gy - 38) + 'px) scale(.62)', opacity: 0, offset: 1 }
+      ], { duration: dur + 1100, easing: 'ease-in-out', fill: 'forwards' });
       snd('fanfare');
     }
   }
